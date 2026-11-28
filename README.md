@@ -128,7 +128,6 @@ Available themes:
 
 - `shatur/neovim-ayu` (default, transparent overrides)
 - `catppuccin/nvim` (transparent)
-- `d-bastian/gruber-dark.nvim` (transparent)
 - `Mofiqul/adwaita.nvim`
 - `projekt0n/github-nvim-theme`
 - `tanvirtin/monokai.nvim`

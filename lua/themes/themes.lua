@@ -29,18 +29,6 @@ return {
         priority = 1000,
     },
     {
-        "d-bastian/gruber-dark.nvim",
-        name = "gruber-dark",
-        lazy = false,
-        priority = 1000,
-        config = function()
-            require("gruber-dark").setup({
-                transparent = true,
-                terminal_colors = true,
-            })
-        end,
-    },
-    {
         "catppuccin/nvim",
         name = "catppuccin",
         priority = 1000,
