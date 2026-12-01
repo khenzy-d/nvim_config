@@ -8,17 +8,19 @@ return {
     {
         "shatur/neovim-ayu",
         config = function()
+            local colors = require("ayu.colors")
+            colors.generate(true)
+
             require("ayu").setup({
                 overrides = {
                     Normal = { bg = "None" },
-                    NormalFloat = { bg = "none" },
+                    NormalFloat = { bg = "None" },
                     ColorColumn = { bg = "None" },
-                    SignColumn = { bg = "None" },
                     Folded = { bg = "None" },
-                    FoldColumn = { bg = "None" },
-                    CursorLine = { bg = "None" },
-                    CursorColumn = { bg = "None" },
                     VertSplit = { bg = "None" },
+                    LineNr = { bg = colors.bg, fg = "#808080" },
+                    CursorLineNr = { bg = colors.bg },
+                    SignColumn = { bg = colors.bg },
                 },
             })
         end,
