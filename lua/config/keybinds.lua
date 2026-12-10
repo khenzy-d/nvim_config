@@ -33,7 +33,7 @@ map("n", "<leader>l", function()
 end, { desc = "Clears namespace when using multicursor" })
 
 map("n", "<leader>mc", "zqgn", { desc = "Places a cursor at each match" })
-map("n", "<leader>muc", "zq*gvc", { desc = "Places a cursor at each match" })
+map("n", "<leader>muc", "zq*gvc", { desc = "Places a cursor at each match under cursor" })
 
 -- Search & Replace
 map("n", "<leader>sr", "<cmd>GrugFar<CR>", { desc = "Search and replace via Grug" })
