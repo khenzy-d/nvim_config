@@ -9,7 +9,7 @@ require("conform").setup({
         html = { "prettier" },
         xml = { "xmlformatter" },
         xaml = { "xmlformatter" },
-        css = { "prettierd", "prettier", stop_after_first = true },
+        css = { "prettier" },
         javascript = { "prettier" },
         typescript = { "prettier" },
         javascriptreact = { "prettier" },
