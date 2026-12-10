@@ -27,6 +27,14 @@ map("n", "<leader>fc", function()
     })
 end, { desc = "Format buffer with conform" })
 
+map("n", "<leader>l", function()
+    local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clears namespace when using multicursor" })
+
+map("n", "<leader>mc", "zqgn", { desc = "Places a cursor at each match" })
+map("n", "<leader>muc", "zq*gvc", { desc = "Places a cursor at each match" })
+
 -- Search & Replace
 map("n", "<leader>sr", "<cmd>GrugFar<CR>", { desc = "Search and replace via Grug" })
 
