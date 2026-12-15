@@ -49,3 +49,28 @@ vim.lsp.config("jsonls", {
         },
     },
 })
+
+vim.lsp.config("helm_ls", {
+    cmd = { "helm_ls", "serve" },
+    filetypes = { "helm", "yaml.helm-values" },
+    root_markers = { "Chart.yaml" },
+    settings = {
+        ["helm-ls"] = {
+            yamlls = {
+                enabled = true,
+                path = "yaml-language-server",
+            },
+        },
+    },
+})
+
+vim.filetype.add({
+    extension = {
+        tpl = "helm",
+    },
+    pattern = {
+        [".*/templates/.*%.yaml"] = "helm",
+        [".*/templates/.*%.yml"] = "helm",
+        [".*/templates/.*%.txt"] = "helm",
+    },
+})

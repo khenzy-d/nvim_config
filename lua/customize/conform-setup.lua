@@ -6,6 +6,8 @@ require("conform").setup({
         markdown = { "prettier" },
         json = { "prettier" },
         yaml = { "prettier" },
+        ["yaml.helm-values"] = { "prettier" },
+        helm = {},
         html = { "prettier" },
         xml = { "xmlformatter" },
         xaml = { "xmlformatter" },

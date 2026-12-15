@@ -111,6 +111,7 @@ return {
 
         opts = {
             ensure_installed = {
+                "helm_ls",
                 "tombi",
                 "docker_compose_language_service",
                 "gopls",
