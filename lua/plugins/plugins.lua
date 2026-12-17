@@ -19,6 +19,11 @@ return {
             },
         },
     },
+    {
+        "nvim-treesitter/nvim-treesitter",
+        lazy = false,
+        build = ":TSUpdate",
+    },
     -- Mini.nvim plugins
 
     { "nvim-mini/mini.pairs", version = "*" },

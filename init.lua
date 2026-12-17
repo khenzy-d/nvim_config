@@ -14,3 +14,29 @@ require("customize.mini-setup")
 require("customize.conform-setup")
 require("customize.telescope-setup")
 require("customize.diffview-setup")
+
+-- Treesitter languages
+require("nvim-treesitter").install({
+    "lua",
+    "css",
+    "html",
+    "javascript",
+    "typescript",
+    "c_sharp",
+    "c",
+    "go",
+    "sql",
+    "yaml",
+    "json",
+    "helm",
+    "python",
+    "powershell",
+})
+
+--Enable
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = { "<filetype>" },
+    callback = function()
+        vim.treesitter.start()
+    end,
+})
