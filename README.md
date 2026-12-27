@@ -6,7 +6,7 @@ This repository is my personal NeoVim setup, built around `lazy.nvim` and tuned 
 
 ## Requirements
 
-- NeoVim **0.11** or newer (uses `vim.lsp.config` and `vim.diagnostic.jump`)
+- NeoVim **0.13** or newer (uses `vim.lsp.config` and `vim.diagnostic.jump`)
 - Git
 - [ripgrep](https://github.com/BurntSushi/ripgrep) — used by Telescope live grep, `grug-far.nvim`, and `blink-ripgrep`
 - A [Nerd Font](https://www.nerdfonts.com/) (the completion menu uses the `mono` variant)
@@ -16,9 +16,9 @@ This repository is my personal NeoVim setup, built around `lazy.nvim` and tuned 
 
 1. Clone this repository into your NeoVim config directory:
 
-    ```sh
-    git clone git@github.com:khenzy-d/nvim_config.git ~/.config/nvim
-    ```
+   ```sh
+   git clone git@github.com:khenzy-d/nvim_config.git ~/.config/nvim
+   ```
 
 2. Launch NeoVim. `lazy.nvim` bootstraps itself and installs all plugins; `mason-lspconfig.nvim` installs the configured language servers.
 3. Run `:checkhealth` and `:Lazy sync` if anything is missing or outdated.
@@ -85,16 +85,18 @@ Completion sources: `lsp`, `path`, `snippets`, `buffer`, `ripgrep`. Uses the `de
 
 Servers installed automatically:
 
+- `helm_ls`
+- `tombi`
+- `docker_compose_langkage_service`
+- `gopls`
+- `lua_ls`
+- `pylsp`
+- `yamlls`
+- `sonls`
+- `ts_ls`
 - `bashls`
 - `docker_compose_language_service`
-- `gopls` (with `gofumpt`)
-- `jsonls`
-- `lua_ls`
-- `pylsp` (pycodestyle: max line length 120, `W391` ignored)
 - `roslyn_ls`
-- `tombi` (TOML)
-- `ts_ls`
-- `yamlls`
 
 Per-server settings live in `lua/customize/mason-setup.lua`.
 
@@ -108,17 +110,17 @@ Per-server settings live in `lua/customize/mason-setup.lua`.
 
 `stevearc/conform.nvim` is configured in `lua/customize/conform-setup.lua`:
 
-| Filetype                                                                  | Formatter                    |
-| ------------------------------------------------------------------------- | ---------------------------- |
-| all                                                                       | `trim_whitespace`, `trim_newlines` |
-| lua                                                                       | `stylua` (4 spaces)          |
-| markdown, json, yaml, html, css, javascript(react), typescript(react)     | `prettierd`, else `prettier` |
-| python                                                                    | `black`                      |
-| go                                                                        | `gofmt`                      |
-| sh                                                                        | `shfmt`                      |
-| toml                                                                      | `tombi`                      |
-| xml, xaml                                                                 | `xmlformatter`               |
-| nginx                                                                     | `nginxfmt`                   |
+| Filetype                                                              | Formatter                          |
+| --------------------------------------------------------------------- | ---------------------------------- |
+| all                                                                   | `trim_whitespace`, `trim_newlines` |
+| lua                                                                   | `stylua` (4 spaces)                |
+| markdown, json, yaml, html, css, javascript(react), typescript(react) | `prettierd`, else `prettier`       |
+| python                                                                | `black`                            |
+| go                                                                    | `gofmt`                            |
+| sh                                                                    | `shfmt`                            |
+| toml                                                                  | `tombi`                            |
+| xml, xaml                                                             | `xmlformatter`                     |
+| nginx                                                                 | `nginxfmt`                         |
 
 ### Themes
 
@@ -161,66 +163,74 @@ Defined in `lua/config/keybinds.lua`.
 
 ### General
 
-| Key          | Mode     | Action                          |
-| ------------ | -------- | ------------------------------- |
-| `<Esc>`      | terminal | Exit terminal mode              |
-| `<leader>fm` | normal   | Format buffer via LSP           |
+| Key          | Mode     | Action                           |
+| ------------ | -------- | -------------------------------- |
+| `<Esc>`      | terminal | Exit terminal mode               |
+| `<leader>fm` | normal   | Format buffer via LSP            |
 | `<leader>fc` | normal   | Format buffer via `conform.nvim` |
-| `<leader>sr` | normal   | Search and replace (`grug-far`) |
-| `<leader>cp` | normal   | Copy current file path          |
-| `<leader>o`  | normal   | Open Oil                        |
-| `J` / `K`    | visual   | Move selected lines down / up   |
+| `<leader>sr` | normal   | Search and replace (`grug-far`)  |
+| `<leader>cp` | normal   | Copy current file path           |
+| `<leader>o`  | normal   | Open Oil                         |
+| `J` / `K`    | visual   | Move selected lines down / up    |
+
+### Multicursor
+
+| Key           | Mode   | Action                                     |
+| ------------- | ------ | ------------------------------------------ |
+| `<leader>l`   | normal | Clear namespace                            |
+| `<leader>mc`  | normal | Places a cursor at each match              |
+| `<leader>muc` | normal | Places a cursor at each match under cursor |
 
 ### Buffers, tabs, and quickfix
 
-| Key          | Action          |
-| ------------ | --------------- |
-| `<leader>b`  | Next buffer     |
-| `<leader>t`  | New tab         |
-| `<leader>tq` | Close tab       |
-| `<leader>tn` | Next tab        |
-| `<leader>tp` | Previous tab    |
-| `<leader>qo` | Open quickfix   |
-| `<leader>qc` | Close quickfix  |
+| Key          | Action         |
+| ------------ | -------------- |
+| `<leader>b`  | Next buffer    |
+| `<leader>t`  | New tab        |
+| `<leader>tq` | Close tab      |
+| `<leader>tn` | Next tab       |
+| `<leader>tp` | Previous tab   |
+| `<leader>qo` | Open quickfix  |
+| `<leader>qc` | Close quickfix |
 
 ### Windows and movement
 
-| Key                              | Action                          |
-| -------------------------------- | ------------------------------- |
-| `<C-d>` / `<C-u>`                | Half-page down / up, centered   |
-| `<C-h>` `<C-j>` `<C-k>` `<C-l>`  | Move to left/lower/upper/right window |
+| Key                             | Action                                |
+| ------------------------------- | ------------------------------------- |
+| `<C-d>` / `<C-u>`               | Half-page down / up, centered         |
+| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Move to left/lower/upper/right window |
 
 ### Diagnostics
 
-| Key          | Action                   |
-| ------------ | ------------------------ |
-| `<leader>do` | Open diagnostic float    |
-| `<leader>dp` | Previous diagnostic      |
-| `<leader>dn` | Next diagnostic          |
+| Key          | Action                |
+| ------------ | --------------------- |
+| `<leader>do` | Open diagnostic float |
+| `<leader>dp` | Previous diagnostic   |
+| `<leader>dn` | Next diagnostic       |
 
 ### Telescope
 
-| Key          | Action                  |
-| ------------ | ----------------------- |
-| `<leader>ff` | Find files              |
-| `<leader>fg` | Find git files          |
-| `<leader>fl` | Live grep               |
-| `<leader>fw` | Find word under cursor  |
-| `<leader>fb` | Find buffers            |
-| `<leader>fd` | Find diagnostics        |
-| `<leader>gd` | Go to definition        |
-| `<leader>gc` | Git commits             |
+| Key          | Action                 |
+| ------------ | ---------------------- |
+| `<leader>ff` | Find files             |
+| `<leader>fg` | Find git files         |
+| `<leader>fl` | Live grep              |
+| `<leader>fw` | Find word under cursor |
+| `<leader>fb` | Find buffers           |
+| `<leader>fd` | Find diagnostics       |
+| `<leader>gd` | Go to definition       |
+| `<leader>gc` | Git commits            |
 
 ### Git
 
-| Key          | Action                              |
-| ------------ | ----------------------------------- |
-| `<leader>dv` | Open Diffview                       |
-| `<leader>fh` | File history (repository)           |
-| `<leader>df` | Current file history                |
-| `<leader>tb` | Toggle current line blame           |
-| `<leader>tg` | Full blame for current buffer       |
-| `<leader>hd` | Diff current buffer                 |
+| Key          | Action                        |
+| ------------ | ----------------------------- |
+| `<leader>dv` | Open Diffview                 |
+| `<leader>fh` | File history (repository)     |
+| `<leader>df` | Current file history          |
+| `<leader>tb` | Toggle current line blame     |
+| `<leader>tg` | Full blame for current buffer |
+| `<leader>hd` | Diff current buffer           |
 
 ## Customizing
 
