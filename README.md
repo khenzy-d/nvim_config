@@ -87,7 +87,6 @@ Servers installed automatically:
 
 - `helm_ls`
 - `tombi`
-- `docker_compose_langkage_service`
 - `gopls`
 - `lua_ls`
 - `pylsp`
