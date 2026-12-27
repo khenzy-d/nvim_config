@@ -11,6 +11,8 @@ map("t", "<Esc>", [[<C-\><C-n>]], {
     silent = true,
 })
 
+map("n", "<ESC>", "<cmd>noh<CR>", { desc = "Clear search highligth", silent = true })
+
 -- Format buffer
 map("n", "<leader>fm", function()
     vim.lsp.buf.format({
