@@ -1,6 +1,6 @@
 return {
     -- Main Plugins
-    "tpope/vim-fugitive", -- Git commands in nvim
+    "tpope/vim-fugitive",
     "sindrets/diffview.nvim",
     "HiPhish/rainbow-delimiters.nvim",
     "lewis6991/gitsigns.nvim",
@@ -11,11 +11,11 @@ return {
         opts = {
             static = {
                 enabled = true,
-                char = "│", -- Solid vertical line for standard indent guides
+                char = "│",
             },
             scope = {
                 enabled = true,
-                char = "┃", -- Thicker vertical line to visually pop the active context block
+                char = "┃",
             },
         },
     },
@@ -24,6 +24,7 @@ return {
         lazy = false,
         build = ":TSUpdate",
     },
+
     -- Mini.nvim plugins
 
     { "nvim-mini/mini.pairs", version = "*" },
@@ -116,17 +117,17 @@ return {
 
         opts = {
             ensure_installed = {
-                "helm_ls",
-                "tombi",
-                "gopls",
-                "lua_ls",
-                "pylsp",
-                "yamlls",
-                "jsonls",
-                "ts_ls",
                 "bashls",
                 "docker_compose_language_service",
+                "gopls",
+                "helm_ls",
+                "jsonls",
+                "lua_ls",
+                "pylsp",
                 "roslyn_ls",
+                "tombi",
+                "ts_ls",
+                "yamlls",
             },
         },
 
