@@ -62,7 +62,6 @@ return {
         opts = {
             keymap = {
                 preset = "default",
-
                 ["<C-e>"] = {
                     function(cmp)
                         cmp.show({
@@ -70,6 +69,7 @@ return {
                         })
                     end,
                 },
+                ["<C-g>"] = { "show", "show_documentation", "hide_documentation" },
             },
 
             appearance = {
