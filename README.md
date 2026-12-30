@@ -18,6 +18,7 @@ This repository is my personal NeoVim setup, built around `lazy.nvim` and tuned 
 
 **Optional**
 - Rust toolchain
+- Go
 
 ## Installation
 
