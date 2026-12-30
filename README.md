@@ -10,7 +10,14 @@ This repository is my personal NeoVim setup, built around `lazy.nvim` and tuned 
 - Git
 - [ripgrep](https://github.com/BurntSushi/ripgrep) — used by Telescope live grep, `grug-far.nvim`, and `blink-ripgrep`
 - A [Nerd Font](https://www.nerdfonts.com/) (the completion menu uses the `mono` variant)
+- C compiler (eg. gcc)
+- tree-sitter-cli
+- Python
+- Node and npm
 - Formatters used by `conform.nvim` available on your `PATH` (see [Formatting](#formatting)); they can be installed via `:Mason`
+
+**Optional**
+- Rust toolchain
 
 ## Installation
 
