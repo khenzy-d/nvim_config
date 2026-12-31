@@ -29,6 +29,7 @@ map("n", "<leader>fc", function()
     })
 end, { desc = "Format buffer with conform" })
 
+-- Multicursor
 map("n", "<leader>l", function()
     local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
     vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
