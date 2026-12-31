@@ -8,7 +8,7 @@ This repository is my personal NeoVim setup, built around `lazy.nvim` and tuned 
 
 - NeoVim **0.13** or newer (uses `vim.lsp.config` and `vim.diagnostic.jump`)
 - Git
-- [ripgrep](https://github.com/BurntSushi/ripgrep) — used by Telescope live grep, `grug-far.nvim`, and `blink-ripgrep`
+- [ripgrep](https://github.com/BurntSushi/ripgrep) — used by Telescope live grep, `grug-far.nvim`
 - A [Nerd Font](https://www.nerdfonts.com/) (the completion menu uses the `mono` variant)
 - C compiler (eg. gcc)
 - Rust toolchain (Also used for compiling blink.cmp)
@@ -80,9 +80,8 @@ This repository is my personal NeoVim setup, built around `lazy.nvim` and tuned 
 
 - `saghen/blink.cmp` — completion engine (Rust fuzzy matcher preferred)
 - `rafamadriz/friendly-snippets` — snippet library
-- `mikavilpas/blink-ripgrep.nvim` — ripgrep-powered completion source
 
-Completion sources: `lsp`, `path`, `snippets`, `buffer`, `ripgrep`. Uses the `default` keymap preset, plus `<C-e>` to show snippets only.
+Completion sources: `lsp`, `path`, `snippets`, `buffer`. Uses the `default` keymap preset, plus `<C-g>` to show menu.
 
 ### LSP
 
@@ -95,6 +94,7 @@ Servers installed automatically:
 - `helm_ls`
 - `tombi`
 - `gopls`
+- `rust_analyzer`
 - `lua_ls`
 - `pylsp`
 - `yamlls`
