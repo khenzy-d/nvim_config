@@ -83,6 +83,7 @@ return {
                 "bashls",
                 "docker_compose_language_service",
                 "gopls",
+                "rust_analyzer",
                 "helm_ls",
                 "jsonls",
                 "lua_ls",

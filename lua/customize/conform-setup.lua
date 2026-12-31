@@ -18,6 +18,7 @@ require("conform").setup({
         typescriptreact = { "prettier" },
         python = { "black" },
         go = { "gofmt" },
+        rust = { "rustfmt", lsp_format = "fallback" },
         sh = { "shfmt" },
         toml = { "tombi" },
     },
