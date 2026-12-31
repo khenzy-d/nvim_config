@@ -11,7 +11,7 @@ This repository is my personal NeoVim setup, built around `lazy.nvim` and tuned 
 - [ripgrep](https://github.com/BurntSushi/ripgrep) — used by Telescope live grep, `grug-far.nvim`, and `blink-ripgrep`
 - A [Nerd Font](https://www.nerdfonts.com/) (the completion menu uses the `mono` variant)
 - C compiler (eg. gcc)
-- Rust toolchain
+- Rust toolchain (Also used for compiling blink.cmp)
 - tree-sitter-cli
 - Python
 - Node and npm
