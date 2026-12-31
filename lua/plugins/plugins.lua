@@ -5,7 +5,6 @@ return {
         "dlyongemallo/diffview-plus.nvim",
         version = "*",
     },
-    "HiPhish/rainbow-delimiters.nvim",
     "lewis6991/gitsigns.nvim",
     {
         "saghen/blink.indent",
@@ -54,62 +53,23 @@ return {
     {
         "saghen/blink.cmp",
         dependencies = {
+            "saghen/blink.lib",
             "rafamadriz/friendly-snippets",
-            "mikavilpas/blink-ripgrep.nvim",
         },
+        build = function()
+            require("blink.cmp").build():pwait()
+        end,
 
-        version = "1.*",
-
-        ---@module "blink.cmp"
+        ---@module 'blink.cmp'
         ---@type blink.cmp.Config
         opts = {
             keymap = {
                 preset = "default",
-                ["<C-e>"] = {
-                    function(cmp)
-                        cmp.show({
-                            providers = { "snippets" },
-                        })
-                    end,
-                },
                 ["<C-g>"] = { "show", "show_documentation", "hide_documentation" },
             },
-
-            appearance = {
-                nerd_font_variant = "mono",
-            },
-
-            completion = {
-                documentation = {
-                    auto_show = false,
-                },
-            },
-
-            sources = {
-                default = {
-                    "lsp",
-                    "path",
-                    "snippets",
-                    "buffer",
-                    "ripgrep",
-                },
-                providers = {
-                    ripgrep = {
-                        module = "blink-ripgrep",
-                        name = "Ripgrep",
-                        ---@module "blink-ripgrep"
-                        ---@type blink-ripgrep.Options
-                        opts = {},
-                    },
-                },
-            },
-            fuzzy = {
-                implementation = "prefer_rust_with_warning",
-            },
-        },
-
-        opts_extend = {
-            "sources.default",
+            completion = { documentation = { auto_show = false } },
+            sources = { default = { "lsp", "path", "snippets", "buffer" } },
+            fuzzy = { implementation = "prefer_rust_with_warning" },
         },
     },
 
@@ -151,9 +111,10 @@ return {
     -- Telescope
     {
         "nvim-telescope/telescope.nvim",
-        tag = "v0.2.1",
+        version = "*",
         dependencies = {
             "nvim-lua/plenary.nvim",
+            { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
         },
     },
 

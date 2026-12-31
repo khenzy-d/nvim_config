@@ -11,13 +11,13 @@ This repository is my personal NeoVim setup, built around `lazy.nvim` and tuned 
 - [ripgrep](https://github.com/BurntSushi/ripgrep) — used by Telescope live grep, `grug-far.nvim`, and `blink-ripgrep`
 - A [Nerd Font](https://www.nerdfonts.com/) (the completion menu uses the `mono` variant)
 - C compiler (eg. gcc)
+- Rust toolchain
 - tree-sitter-cli
 - Python
 - Node and npm
 - Formatters used by `conform.nvim` available on your `PATH` (see [Formatting](#formatting)); they can be installed via `:Mason`
 
 **Optional**
-- Rust toolchain
 - Go
 
 ## Installation
@@ -59,12 +59,11 @@ This repository is my personal NeoVim setup, built around `lazy.nvim` and tuned 
 ### Git
 
 - `tpope/vim-fugitive` — Git commands from inside NeoVim
-- `sindrets/diffview.nvim` — diff and file history views (icons disabled)
+- `dlyongemallo/diffview-plus.nvim` — diff and file history views
 - `lewis6991/gitsigns.nvim` — git signs, inline blame, and buffer diffs
 
 ### Editor
 
-- `HiPhish/rainbow-delimiters.nvim` — colored bracket pairs
 - `saghen/blink.indent` — indent guides with highlighted active scope
 - `MagicDuck/grug-far.nvim` — project-wide search and replace
 
