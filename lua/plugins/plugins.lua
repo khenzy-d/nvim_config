@@ -1,7 +1,10 @@
 return {
     -- Main Plugins
     "tpope/vim-fugitive",
-    "sindrets/diffview.nvim",
+    {
+        "dlyongemallo/diffview-plus.nvim",
+        version = "*",
+    },
     "HiPhish/rainbow-delimiters.nvim",
     "lewis6991/gitsigns.nvim",
     {
